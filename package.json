@@ -1,0 +1,30 @@
+{
+  "name": "novamarket-ecommerce",
+  "version": "1.0.0",
+  "description": "A beginner-friendly yet feature-rich full-stack e-commerce web application with Express.js, SQLite, HTML5, CSS3, and JavaScript.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node database/seed.js",
+    "pdf-guide": "node scripts/generate_guide_pdf.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "fullstack",
+    "express",
+    "sqlite",
+    "html5",
+    "css3",
+    "javascript"
+  ],
+  "author": "NovaMarket Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.15.2",
+    "sqlite3": "^5.1.7"
+  }
+}

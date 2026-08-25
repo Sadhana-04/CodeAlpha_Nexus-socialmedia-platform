@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaMarket | Modern Full-Stack E-Commerce Store</title>
+  <meta name="description" content="Discover top tech, audio, wearables, and lifestyle gear with instant checkout, live tracking, and secure authentication.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-content">
+      <span>🚀 <strong>Special Offer:</strong> Use code <mark>WELCOME10</mark> for 10% off your first order! Free shipping over $75.</span>
+      <div class="announcement-links">
+        <a href="#featured">Featured Deals</a>
+        <span class="sep">|</span>
+        <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i> <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header sticky-header">
+    <div class="container header-container">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" id="brandHomeLink">
+        <div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <div class="logo-text">
+          <span>Nova<strong>Market</strong></span>
+          <small>TECH & LIFESTYLE</small>
+        </div>
+      </a>
+
+      <!-- Search & Category Bar -->
+      <div class="search-wrapper">
+        <div class="search-category-dropdown">
+          <select id="headerCategorySelect" aria-label="Select Category">
+            <option value="All">All Categories</option>
+            <option value="Audio">Audio</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Wearables">Wearables</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home">Home</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+        <div class="search-input-group">
+          <input type="text" id="globalSearchInput" placeholder="Search headphones, smartwatches, keyboards..." autocomplete="off">
+          <button id="searchBtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <div id="searchSuggestions" class="search-suggestions hidden"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        
+        <!-- User Account Button -->
+        <div class="user-menu-wrapper">
+          <button id="userMenuBtn" class="action-btn" aria-label="Account">
+            <i class="fa-regular fa-user"></i>
+            <span class="btn-label" id="userBtnLabel">Sign In</span>
+          </button>
+          <!-- User Dropdown Menu -->
+          <div id="userDropdown" class="user-dropdown hidden">
+            <div class="user-dropdown-header" id="userDropdownHeader">
+              <p class="user-name-display">Guest</p>
+              <span class="user-email-display">Sign in to manage orders</span>
+            </div>
+            <div class="user-dropdown-body">
+              <button id="navDashboardBtn" class="dropdown-item"><i class="fa-solid fa-box-open"></i> My Orders & Profile</button>
+              <button id="navAdminBtn" class="dropdown-item hidden"><i class="fa-solid fa-shield-halved"></i> Store Admin Panel</button>
+              <button id="navLogoutBtn" class="dropdown-item text-danger hidden"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+              <button id="navLoginBtn" class="dropdown-item"><i class="fa-solid fa-key"></i> Log In / Sign Up</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart Trigger Button -->
+        <button id="cartDrawerBtn" class="action-btn cart-btn" aria-label="Cart">
+          <div class="cart-icon-wrap">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCountBadge" class="cart-badge">0</span>
+          </div>
+          <span class="cart-total-label" id="headerCartTotal">$0.00</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="heroSection">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> NEXT-GEN SHOPPING EXPERIENCE</div>
+        <h1 class="hero-title">Curated Tech, Gear & <span class="gradient-text">Lifestyle Essentials</span></h1>
+        <p class="hero-desc">Discover precision-engineered audio, smart wearables, and premium workspace gear crafted for peak performance.</p>
+        <div class="hero-actions">
+          <a href="#catalogSection" class="btn btn-primary btn-lg"><i class="fa-solid fa-bag-shopping"></i> Shop Catalog</a>
+          <button id="exploreDealsBtn" class="btn btn-outline btn-lg"><i class="fa-solid fa-fire"></i> View Top Deals</button>
+        </div>
+        <div class="hero-perks">
+          <div class="perk-item"><i class="fa-solid fa-truck-fast"></i> Free Shipping > $75</div>
+          <div class="perk-item"><i class="fa-solid fa-shield-check"></i> 2-Year Warranty</div>
+          <div class="perk-item"><i class="fa-solid fa-rotate-left"></i> 30-Day Returns</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-glow"></div>
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Featured Product" class="hero-img">
+        <div class="hero-floating-tag">
+          <span class="tag-icon"><i class="fa-solid fa-star"></i></span>
+          <div class="tag-info">
+            <strong>Nova Acoustic Pro</strong>
+            <small>⭐ 4.8 / 5.0 (142 reviews)</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Bar -->
+  <section class="category-pills-section">
+    <div class="container">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill-btn active" data-category="All"><i class="fa-solid fa-border-all"></i> All Products</button>
+        <button class="pill-btn" data-category="Audio"><i class="fa-solid fa-headphones"></i> Audio</button>
+        <button class="pill-btn" data-category="Wearables"><i class="fa-solid fa-clock"></i> Wearables</button>
+        <button class="pill-btn" data-category="Electronics"><i class="fa-solid fa-laptop-code"></i> Electronics</button>
+        <button class="pill-btn" data-category="Fashion"><i class="fa-solid fa-shirt"></i> Fashion</button>
+        <button class="pill-btn" data-category="Home"><i class="fa-solid fa-house"></i> Home & Living</button>
+        <button class="pill-btn" data-category="Accessories"><i class="fa-solid fa-layer-group"></i> Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Storefront Catalog Section -->
+  <main class="container catalog-section" id="catalogSection">
+    
+    <!-- Controls Toolbar -->
+    <div class="catalog-toolbar">
+      <div class="toolbar-left">
+        <h2 class="section-heading" id="catalogHeading">All Products</h2>
+        <span class="product-count" id="productCountLabel">Loading catalog...</span>
+      </div>
+
+      <div class="toolbar-right">
+        <!-- Quick Filters -->
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label for="priceRangeInput">Max Price: <strong id="priceRangeValue">$300</strong></label>
+            <input type="range" id="priceRangeInput" min="20" max="300" step="10" value="300">
+          </div>
+
+          <div class="sort-group">
+            <label for="sortSelect">Sort By:</label>
+            <select id="sortSelect">
+              <option value="popular">Featured & Popular</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating_desc">Highest Rated</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+          </div>
+
+          <button id="resetFiltersBtn" class="btn btn-sm btn-outline"><i class="fa-solid fa-rotate"></i> Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Filters Badges -->
+    <div id="activeFilterTags" class="active-filter-tags hidden"></div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- No Products State -->
+    <div id="noProductsState" class="empty-state-box hidden">
+      <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <h3>No products matched your criteria</h3>
+      <p>Try searching for a different keyword or clearing your active filters.</p>
+      <button id="clearFiltersBtn" class="btn btn-primary">Clear All Filters</button>
+    </div>
+
+  </main>
+
+  <!-- Value Propositions Banner -->
+  <section class="features-banner">
+    <div class="container features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <h4>Instant Order Processing</h4>
+          <p>Automated inventory sync & fast dispatch within 24 hours.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+        <div>
+          <h4>Secure Payments</h4>
+          <p>Encrypted transactions with modern security standards.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-receipt"></i></div>
+        <div>
+          <h4>Instant PDF Invoices</h4>
+          <p>Download official tax receipts and tracking info in 1 click.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <h4>24/7 Dedicated Support</h4>
+          <p>Expert customer care ready to assist anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <div class="footer-col brand-col">
+        <div class="brand-logo footer-logo">
+          <div class="logo-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <div class="logo-text"><span>Nova<strong>Market</strong></span></div>
+        </div>
+        <p class="footer-about">A modern, beginner-accessible Full-Stack E-Commerce platform built with Express.js, SQLite, HTML5, CSS3, and Vanilla JavaScript.</p>
+        <div class="demo-guide-link">
+          <a href="/api/health" target="_blank" class="badge-link"><i class="fa-solid fa-server"></i> API Health Check</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#" class="footer-cat-link" data-category="Audio">Audio & Sound</a></li>
+          <li><a href="#" class="footer-cat-link" data-category="Wearables">Smart Watches</a></li>
+          <li><a href="#" class="footer-cat-link" data-category="Electronics">Keyboards & Tech</a></li>
+          <li><a href="#" class="footer-cat-link" data-category="Fashion">Bags & Apparel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Demo Accounts</h4>
+        <div class="demo-credentials-box">
+          <p><strong>Customer:</strong> customer@novamarket.com <br><code>password123</code></p>
+          <p><strong>Admin:</strong> admin@novamarket.com <br><code>admin123</code></p>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Promo Codes</h4>
+        <div class="promo-codes-list">
+          <span class="promo-pill"><code>WELCOME10</code> - 10% Off</span>
+          <span class="promo-pill"><code>NOVA20</code> - 20% Off ($100+)</span>
+          <span class="promo-pill"><code>FREESHIP</code> - Free Ship ($15)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 NovaMarket Full-Stack E-Commerce. Designed for portfolio & excellence.</p>
+        <p>Built with Pure HTML, Modern CSS, Vanilla JS, Node.js, Express & SQLite.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODALS & DRAWERS -->
+  <!-- ======================================================== -->
+
+  <!-- 1. Shopping Cart Drawer -->
+  <div id="cartDrawerOverlay" class="drawer-overlay hidden">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i class="fa-solid fa-cart-shopping"></i> Your Cart (<span id="cartDrawerCount">0</span>)
+        </div>
+        <button id="closeCartBtn" class="close-btn" aria-label="Close Cart"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="shipping-progress-box">
+        <div class="progress-label" id="shippingProgressText">Add $75.00 more for Free Shipping!</div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="shippingProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="cart-items-list" id="cartItemsList">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Cart Summary & Checkout -->
+      <div class="cart-footer" id="cartFooter">
+        <!-- Coupon Code Box -->
+        <div class="coupon-box">
+          <div class="coupon-input-group">
+            <input type="text" id="couponInput" placeholder="Promo code (e.g. WELCOME10)" uppercase>
+            <button id="applyCouponBtn" class="btn btn-sm btn-secondary">Apply</button>
+          </div>
+          <div id="couponMessage" class="coupon-msg hidden"></div>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div class="cart-totals-table">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div class="total-row text-success hidden" id="cartDiscountRow">
+            <span>Discount (<span id="appliedCouponCode"></span>)</span>
+            <span id="cartDiscount">-$0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Estimated Tax (8%)</span>
+            <span id="cartTax">$0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping</span>
+            <span id="cartShipping">FREE</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span id="cartGrandTotal">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <button id="proceedToCheckoutBtn" class="btn btn-primary btn-block btn-lg">
+          <i class="fa-solid fa-lock"></i> Proceed to Checkout
+        </button>
+        <button id="clearCartBtn" class="btn btn-link btn-sm btn-block text-muted">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Product Details Modal -->
+  <div id="productDetailModal" class="modal-overlay hidden">
+    <div class="modal-container modal-lg">
+      <button class="modal-close-btn" id="closeDetailModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="product-detail-layout" id="productDetailContent">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. User Authentication Modal (Login / Sign Up) -->
+  <div id="authModal" class="modal-overlay hidden">
+    <div class="modal-container modal-sm">
+      <button class="modal-close-btn" id="closeAuthModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLoginBtn">Sign In</button>
+        <button class="auth-tab" id="tabRegisterBtn">Create Account</button>
+      </div>
+
+      <!-- Quick Demo Login Buttons (Fresher Showcase Feature) -->
+      <div class="demo-quick-login">
+        <p><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>Quick 1-Click Demo Login:</strong></p>
+        <div class="demo-btn-group">
+          <button id="demoCustomerBtn" class="btn btn-sm btn-outline"><i class="fa-solid fa-user"></i> Demo Buyer</button>
+          <button id="demoAdminBtn" class="btn btn-sm btn-outline"><i class="fa-solid fa-shield"></i> Store Admin</button>
+        </div>
+      </div>
+
+      <div class="auth-divider"><span>OR ENTER DETAILS</span></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="loginEmail" required placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="loginPassword" required placeholder="••••••••">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <div class="input-icon-wrap">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="regName" required placeholder="John Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="regEmail" required placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password (Min 6 chars)</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="regPassword" minlength="6" required placeholder="••••••••">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regAddress">Shipping Address (Optional)</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" id="regAddress" placeholder="123 Main St, City, State, ZIP">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Phone Number (Optional)</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" id="regPhone" placeholder="+1 (555) 000-0000">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerSubmitBtn">Create Account</button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 4. Multi-Step Checkout Modal -->
+  <div id="checkoutModal" class="modal-overlay hidden">
+    <div class="modal-container modal-md">
+      <button class="modal-close-btn" id="closeCheckoutModalBtn"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="checkout-header">
+        <h2><i class="fa-solid fa-shield-check"></i> Secure Checkout</h2>
+        <div class="checkout-steps">
+          <span class="step active" id="stepIndicator1">1. Shipping</span>
+          <span class="step-divider"></span>
+          <span class="step" id="stepIndicator2">2. Payment</span>
+          <span class="step-divider"></span>
+          <span class="step" id="stepIndicator3">3. Review</span>
+        </div>
+      </div>
+
+      <form id="checkoutForm">
+        <!-- Step 1: Shipping Information -->
+        <div id="checkoutStep1" class="checkout-step-content">
+          <h3>Shipping & Contact Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coFullName">Full Name *</label>
+              <input type="text" id="coFullName" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="coEmail">Email Address *</label>
+              <input type="email" id="coEmail" required placeholder="john@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="coAddress">Street Address *</label>
+            <input type="text" id="coAddress" required placeholder="123 Maple Street, Apt 4B">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coCity">City *</label>
+              <input type="text" id="coCity" required placeholder="San Francisco">
+            </div>
+            <div class="form-group">
+              <label for="coZip">Postal / ZIP Code *</label>
+              <input type="text" id="coZip" required placeholder="94105">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="coPhone">Phone Number</label>
+            <input type="tel" id="coPhone" placeholder="+1 (555) 123-4567">
+          </div>
+          <button type="button" id="nextToPaymentBtn" class="btn btn-primary btn-block btn-lg">Continue to Payment <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Step 2: Payment Simulation -->
+        <div id="checkoutStep2" class="checkout-step-content hidden">
+          <h3>Select Payment Method</h3>
+          <div class="payment-methods-grid">
+            <label class="payment-card active">
+              <input type="radio" name="paymentMethod" value="Credit Card" checked>
+              <div class="payment-card-content">
+                <i class="fa-solid fa-credit-card"></i>
+                <strong>Credit / Debit Card</strong>
+                <small>Visa, Mastercard, Amex</small>
+              </div>
+            </label>
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="PayPal">
+              <div class="payment-card-content">
+                <i class="fa-brands fa-paypal"></i>
+                <strong>PayPal</strong>
+                <small>Fast & secure checkout</small>
+              </div>
+            </label>
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery">
+              <div class="payment-card-content">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <strong>Cash on Delivery</strong>
+                <small>Pay at your doorstep</small>
+              </div>
+            </label>
+          </div>
+
+          <!-- Mock Card Form -->
+          <div id="mockCardFields" class="mock-card-fields">
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" placeholder="4242 •••• •••• 4242" value="4242 8899 7711 4242" readonly>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" placeholder="MM/YY" value="12/28" readonly>
+              </div>
+              <div class="form-group">
+                <label>CVV / CVC</label>
+                <input type="password" placeholder="123" value="789" readonly>
+              </div>
+            </div>
+            <p class="mock-notice"><i class="fa-solid fa-circle-info"></i> Demo sandbox mode enabled. No real charges will be made.</p>
+          </div>
+
+          <div class="step-nav-buttons">
+            <button type="button" id="backToShippingBtn" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button type="button" id="nextToReviewBtn" class="btn btn-primary">Review Order <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3: Order Review & Submit -->
+        <div id="checkoutStep3" class="checkout-step-content hidden">
+          <h3>Review Your Order</h3>
+          <div class="review-summary-card">
+            <div class="review-row">
+              <strong>Deliver To:</strong>
+              <span id="reviewRecipient">John Doe, 123 Maple St, San Francisco, CA</span>
+            </div>
+            <div class="review-row">
+              <strong>Contact Email:</strong>
+              <span id="reviewEmail">john@example.com</span>
+            </div>
+            <div class="review-row">
+              <strong>Payment:</strong>
+              <span id="reviewPaymentMethod">Credit Card</span>
+            </div>
+          </div>
+
+          <div class="review-items-mini" id="reviewItemsMini">
+            <!-- Injected via JS -->
+          </div>
+
+          <div class="cart-totals-table review-totals">
+            <div class="total-row">
+              <span>Items Subtotal</span>
+              <span id="reviewSubtotal">$0.00</span>
+            </div>
+            <div class="total-row text-success hidden" id="reviewDiscountRow">
+              <span>Discount</span>
+              <span id="reviewDiscount">-$0.00</span>
+            </div>
+            <div class="total-row">
+              <span>Tax (8%)</span>
+              <span id="reviewTax">$0.00</span>
+            </div>
+            <div class="total-row">
+              <span>Shipping</span>
+              <span id="reviewShipping">FREE</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>Total Payable</span>
+              <span id="reviewGrandTotal">$0.00</span>
+            </div>
+          </div>
+
+          <div class="step-nav-buttons">
+            <button type="button" id="backToPaymentBtn" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button type="submit" id="placeOrderSubmitBtn" class="btn btn-success btn-lg"><i class="fa-solid fa-check"></i> Complete & Place Order</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Order Confirmation Modal -->
+  <div id="orderSuccessModal" class="modal-overlay hidden">
+    <div class="modal-container modal-sm text-center">
+      <div class="success-animation-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p class="text-muted">Thank you for your purchase. We have received your order and are preparing it for shipment.</p>
+
+      <div class="order-id-highlight">
+        <span>Order Number</span>
+        <strong id="successOrderNumber">ORD-000000</strong>
+        <small>Tracking ID: <span id="successTrackingNumber">TRK-NV-00000000</span></small>
+      </div>
+
+      <div class="success-actions">
+        <a id="downloadInvoiceBtn" href="#" target="_blank" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-file-pdf"></i> Download Official PDF Invoice
+        </a>
+        <button id="viewMyOrdersAfterSuccessBtn" class="btn btn-outline btn-block">
+          <i class="fa-solid fa-box-open"></i> Track in My Orders
+        </button>
+        <button id="continueShoppingSuccessBtn" class="btn btn-link btn-block text-muted">
+          Continue Browsing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. User Dashboard Modal (Profile & Orders) -->
+  <div id="dashboardModal" class="modal-overlay hidden">
+    <div class="modal-container modal-lg">
+      <button class="modal-close-btn" id="closeDashboardModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="dashboard-header">
+        <div class="user-avatar-large">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div>
+          <h2 id="dashUserName">User Profile</h2>
+          <p class="text-muted" id="dashUserEmail">user@example.com</p>
+        </div>
+      </div>
+
+      <div class="dashboard-tabs">
+        <button class="dash-tab active" id="tabOrdersHistoryBtn"><i class="fa-solid fa-box-archive"></i> Order History</button>
+        <button class="dash-tab" id="tabProfileSettingsBtn"><i class="fa-solid fa-user-gear"></i> Account Settings</button>
+      </div>
+
+      <!-- Tab 1: Orders History -->
+      <div id="dashOrdersSection" class="dash-tab-content">
+        <div id="ordersHistoryList" class="orders-history-list">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Profile Settings -->
+      <div id="dashProfileSection" class="dash-tab-content hidden">
+        <form id="profileUpdateForm" class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="profName" required>
+            </div>
+            <div class="form-group">
+              <label>Email (Cannot be changed)</label>
+              <input type="email" id="profEmail" readonly disabled class="input-disabled">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Default Shipping Address</label>
+            <input type="text" id="profAddress" placeholder="Street, City, State, ZIP">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="profPhone" placeholder="+1 (555) 000-0000">
+          </div>
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 7. Admin Panel Modal -->
+  <div id="adminModal" class="modal-overlay hidden">
+    <div class="modal-container modal-lg">
+      <button class="modal-close-btn" id="closeAdminModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="admin-modal-header">
+        <h2><i class="fa-solid fa-shield-halved"></i> Store Admin Dashboard</h2>
+        <span class="badge badge-primary">Administrator</span>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" id="adminTabOrdersBtn"><i class="fa-solid fa-list-check"></i> Customer Orders</button>
+        <button class="admin-tab" id="adminTabNewProductBtn"><i class="fa-solid fa-plus-circle"></i> Add New Product</button>
+      </div>
+
+      <!-- Admin Tab 1: Orders Table -->
+      <div id="adminOrdersSection" class="admin-tab-content">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Add Product Form -->
+      <div id="adminNewProductSection" class="admin-tab-content hidden">
+        <form id="adminAddProductForm" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product Title *</label>
+              <input type="text" id="admTitle" required placeholder="e.g. Ultra Glide Pro Mouse">
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="admCategory" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Audio">Audio</option>
+                <option value="Wearables">Wearables</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home">Home</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price ($) *</label>
+              <input type="number" step="0.01" id="admPrice" required placeholder="49.99">
+            </div>
+            <div class="form-group">
+              <label>Original / List Price ($)</label>
+              <input type="number" step="0.01" id="admOriginalPrice" placeholder="69.99">
+            </div>
+            <div class="form-group">
+              <label>Initial Stock *</label>
+              <input type="number" id="admStock" required value="25">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Image URL * (Unsplash or direct image link)</label>
+            <input type="url" id="admImageUrl" required placeholder="https://images.unsplash.com/...">
+          </div>
+          <div class="form-group">
+            <label>Product Description *</label>
+            <textarea id="admDescription" rows="3" required placeholder="Detailed product specifications and highlights..."></textarea>
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="admFeatured"> Feature this product on the home showcase</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Publish Product to Store</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
